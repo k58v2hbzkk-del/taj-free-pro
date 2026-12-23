@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude, ChatGPT and Gemini for $0, by Tajudeen</title>
+<meta name="description" content="Official programs that give the paid AI plans free. 6 months of Claude Ultra, 6 months of ChatGPT Pro and 1 year of Gemini.">
+<meta name="theme-color" content="#0c0906">
+<meta property="og:title" content="Claude, ChatGPT and Gemini for $0">
+<meta property="og:description" content="Official programs that give the paid plans free, for students and people who build open source.">
+<meta property="og:image" content="https://taj-free-pro.pages.dev/assets/og.png">
+<meta property="og:url" content="https://taj-free-pro.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/pfp.jpg">
+<link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Onest;src:url(assets/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Serif;src:url(assets/serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--bg:#0c0906;--ink:#f8f1e2;--mute:#bdb199;--box:#191510;--line:#3a3124;--gold:#e8b84d;--g2:#ffe3a3;--dk:#1c1304;--ok:#a5e3ad;--bad:#ff9d88;--metal:linear-gradient(175deg,#ffe6a8,#e8b84d 45%,#c08a2b)}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(90% 560px at 70% 260px,#3a2708,transparent) var(--bg) no-repeat;color:var(--ink);font:17px/1.45 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.w{width:min(1080px,100% - 32px);margin:0 auto}
+.me{display:flex;align-items:center;gap:9px;text-decoration:none;width:max-content;padding-top:16px;font-weight:650}.me img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+h1{font-size:clamp(45px,13.2vw,104px);font-weight:800;letter-spacing:-.06em;line-height:.93;margin-top:30px;max-width:9.5em}
+h1 em{font:italic 400 1.32em/.7 Serif,Georgia,serif;letter-spacing:-.03em;color:var(--gold)}
+.sub{font-size:19px;margin-top:18px;max-width:33ch;color:#e6dcc6}
+/* swipe cards with a live gold object in each */
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(16px,(100vw - 1080px)/2) 10px;scroll-padding:0 max(16px,(100vw - 1080px)/2);scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.p{flex:0 0 min(76vw,300px);scroll-snap-align:start;border-radius:26px;padding:18px 18px 20px;background:linear-gradient(170deg,var(--a),#120e09 74%);position:relative;overflow:hidden}
+.p canvas{display:block;width:96%;margin:0 auto -8px;aspect-ratio:1}
+.p .len{display:inline-block;background:var(--metal);color:var(--dk);border-radius:99px;padding:5px 13px;font-weight:750;font-size:15px}
+.p h2{font-size:27px;font-weight:780;letter-spacing:-.04em;line-height:1.05}.p p{margin-top:7px;color:#ded2b9;font-size:16px}
+/* deadline */
+.dl{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:14px 0;border-block:1px solid var(--line)}
+.dl p{font-weight:600;line-height:1.25;max-width:15ch}.tm{display:flex;gap:14px;font-variant-numeric:tabular-nums}.tm b{display:block;font-size:31px;font-weight:780;letter-spacing:-.05em;line-height:1;color:var(--g2);text-align:center}.tm span{font-size:13.5px;color:var(--mute)}
+/* gate */
+.gate{background:var(--box);border-radius:26px;padding:24px 18px 20px;margin-top:26px;max-width:560px;box-shadow:0 0 0 1px var(--line)}
+h2.t{font-size:32px;font-weight:800;letter-spacing:-.05em;line-height:1.03}
+.st{margin-top:20px}.st>b{display:block;font-size:18px;margin-bottom:9px}.off{opacity:.42}.off a{pointer-events:none}
+.b{display:block;width:100%;text-align:center;text-decoration:none;border:1.5px solid var(--gold);border-radius:15px;padding:14px;font-weight:750;font-size:17.5px;cursor:pointer;background:none}.b.hot{background:var(--metal);color:var(--dk)}.b:disabled{cursor:not-allowed}
+.gate input{width:100%;margin:9px 0;background:#0c0906;border:1.5px solid #7d6230;border-radius:15px;padding:14px;font-size:16px}.gate input::placeholder{color:#a3977d}
+.msg{min-height:24px;margin-top:10px;font-weight:600;color:var(--bad)}
+/* unlocked */
+#open{margin-top:34px}.who{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.who button{background:none;border:1.5px solid #7d6230;border-radius:99px;padding:10px 16px;font-weight:650;cursor:pointer}.who button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--dk)}
+.o{padding:26px 0;border-bottom:1px solid var(--line)}.o h3{font-size:27px;font-weight:780;letter-spacing:-.04em;line-height:1.08}
+.o .g{color:var(--gold);font-weight:700;margin-top:4px}.o h4{font-size:17px;margin-top:17px}
+.o ul,.o ol{margin:7px 0 0 21px}.o li{margin-top:6px;padding-left:2px}.o li::marker{color:var(--gold);font-weight:700}
+.o .c{margin-top:15px;color:var(--mute)}.o .b{margin-top:17px;max-width:420px}
+.no{background:var(--box);border-radius:22px;padding:20px 18px;margin-top:20px;max-width:560px}.no p{margin:8px 0 15px}
+.fq{padding:44px 0 60px;max-width:62ch}.fq h3{font-size:20px;font-weight:750;letter-spacing:-.025em;margin-top:22px}.fq p{margin-top:5px;color:#d8ccb4}.fq .by{margin-top:32px;color:var(--mute)}
+@media(min-width:900px){.row{overflow:visible}.p{flex:1 1 0;min-width:0}.sub{font-size:22px}h1{margin-top:44px}}
+</style>
+</head>
+<body>
+<header class="w">
+  <a class="me" href="https://x.com/Tajudeen" target="_blank" rel="noopener"><img src="assets/pfp.jpg" alt="">@Tajudeen</a>
+  <h1>Claude, ChatGPT &amp; Gemini for <em>$0</em></h1>
+  <p class="sub">The paid plans, free for months. These come from the companies, for students and people who build open source.</p>
+</header>
+<section class="row" id="row" aria-label="What you unlock" tabindex="0"></section>
+<main class="w">
+  <div class="dl" id="dl"><p>Gemini offer ends December 31</p><div class="tm" id="tm" role="timer"></div></div>
+  <section class="gate" id="gate"><h2 class="t">Unlock the links and how to apply</h2>
+    <div class="st"><b>1. Follow @Tajudeen</b><a class="b hot" id="fol" href="https://x.com/intent/follow?screen_name=Tajudeen" target="_blank" rel="noopener">Follow @Tajudeen</a></div>
+    <form class="st off" id="s2" novalidate><b>2. Paste a link to any of my posts</b>
+      <a class="b" href="https://x.com/Tajudeen" target="_blank" rel="noopener">Open my profile and copy one</a>
+      <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Tajudeen/status/..." aria-label="Post link" disabled>
+      <button class="b" id="un" type="submit" disabled>Unlock</button><div class="msg" id="msg" role="status"></div></form>
+  </section>
+  <section id="open" hidden><h2 class="t">Which one can you get?</h2>
+    <div class="who" id="who" role="group" aria-label="Who are you?"><button data-w="all" aria-pressed="true">Show all</button><button data-w="s" aria-pressed="false">I'm a student</button><button data-w="o" aria-pressed="false">I build open source</button><button data-w="n" aria-pressed="false">None of these</button></div>
+    <div id="list" aria-live="polite"></div></section>
+  <section class="fq"><h2 class="t">Before you apply</h2>
+    <h3>Is it real?</h3><p>Yes. Every link opens the company's own page: claude.com, openai.com or google.com. I can't see what you type there.</p>
+    <h3>Does everybody get it?</h3><p>No. Claude and ChatGPT pick people who build or look after open source projects. Gemini is for college students aged 18 or older.</p>
+    <h3>Do I pay?</h3><p>$0 if you get in. Google asks for a way to pay, and it charges you after the free year unless you cancel.</p>
+    <p class="by">Checked on December 23, 2026. Offers can change, so read the page before you apply. I'm not part of any of these companies. Made by <a href="https://x.com/Tajudeen" target="_blank" rel="noopener">@Tajudeen</a></p></section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='fp_open';
+var S={g:function(){try{return localStorage.getItem(K)}catch(e){}},s:function(){try{localStorage.setItem(K,'1')}catch(e){}}};
+var END=new Date(2027,0,1).getTime();
+var D=[
+{n:'Claude Ultra',l:'6 months free',s:'For people who build open source',o:'code',a:'#6b4a17',w:'o',u:'https://claude.com/contact-sales/claude-for-oss',b:'Apply on claude.com',
+ q:['Your package gets 200,000 or more downloads a month, or 500 or more projects use it','You are a core member of a known project, like Python, Rust, Node.js or Django','You had 100 or more pull requests merged into other people\'s projects in the last 12 months','20 or more outside people had code merged into your project in the last 12 months'],qh:'You need just one of these',
+ h:['Open the page and fill in the form','Show the project or the work that makes you fit','If you don\'t fit the list, apply anyway and explain why your work matters'],
+ c:'After 6 months you go back to the free plan. If you already pay for a plan, that one starts again.'},
+{n:'ChatGPT Pro',l:'6 months free',s:'For open source maintainers, Codex included',o:'chat',a:'#4d4026',w:'o',u:'https://openai.com/form/codex-for-oss/',b:'Apply on openai.com',
+ q:['You are a main or core maintainer of an open source project','People really use the project, or it matters to other developers','Your GitHub profile and the project are public'],qh:'Who they pick',
+ h:['Use the same email as your ChatGPT account','Add your GitHub profile and the project link','Say if you are the primary or a core maintainer, then send it','They check applications as they come in and email the people they pick'],
+ c:'The page lists no closing date.'},
+{n:'Google AI Pro',l:'1 year free',s:'The Gemini paid plan, for college students in the US',o:'cap',a:'#74500f',w:'s',g:1,u:'https://one.google.com/ai-student',b:'Claim on google.com',
+ q:['You are 18 or older','You study at a college or university in the US'],qh:'Who gets it',
+ h:['Sign in with your personal Google account','Prove you are a student. This check can take up to 48 hours, so don\'t wait for the last day','Add a way to pay','Set a reminder to cancel before the year ends'],
+ c:'It costs $19.99 a month after the free year unless you cancel.'},
+{n:'Google AI Plus',l:'1 year free',s:'A smaller Gemini plan, for college students in 140+ other countries',o:'globe',a:'#553b12',w:'s',g:1,u:'https://one.google.com/ai-student',b:'Claim on google.com',
+ q:['You are 18 or older','You study at a college or university outside the US','Your country is on Google\'s list. Sign in and the page tells you'],qh:'Who gets it',
+ h:['Sign in with your personal Google account','Prove you are a student. This check can take up to 48 hours, so don\'t wait for the last day','Add a way to pay','Set a reminder to cancel before the year ends'],
+ c:'This is the smaller Gemini plan, not Pro. It charges you the normal price in your country after the free year unless you cancel.'}];
+if(Date.now()>=END){D=D.filter(function(x){return !x.g});$('dl').remove();document.querySelector('h1').innerHTML='Claude &amp; ChatGPT for <em>$0</em>'}
+$('row').innerHTML=D.map(function(x){return '<article class="p" style="--a:'+x.a+'"><span class="len">'+x.l+'</span><canvas data-o="'+x.o+'" width="10" height="10" aria-hidden="true"></canvas><h2>'+x.n+'</h2><p>'+x.s+'</p></article>'}).join('');
+function tick(){var m=$('tm');if(!m)return;var s=Math.max(0,Math.floor((END-Date.now())/1000));m.innerHTML=[[Math.floor(s/86400),'days'],[Math.floor(s/3600)%24,'hours'],[Math.floor(s/60)%60,'min'],[s%60,'sec']].map(function(z,i){return '<div><b>'+(i&&z[0]<10?'0':'')+z[0]+'</b><span>'+z[1]+'</span></div>'}).join('')}
+tick();setInterval(tick,1000);
+var li=function(a){return a.map(function(z){return '<li>'+z+'</li>'}).join('')};
+function list(w){var m=D.filter(function(x){return w==='all'||x.w===w});
+ $('list').innerHTML=m.map(function(x){return '<article class="o"><h3>'+x.n+'</h3><p class="g">'+x.l+(x.g?', claim by December 31':'')+'</p><h4>'+x.qh+'</h4><ul>'+li(x.q)+'</ul><h4>How to apply</h4><ol>'+li(x.h)+'</ol><p class="c">'+x.c+'</p><a class="b hot" href="'+x.u+'" target="_blank" rel="noopener">'+x.b+'</a></article>'}).join('')
+ +(w==='n'||!m.length?'<div class="no"><h3>These are not for you, but I have more</h3><p>I put 92 other ways to get free AI in one place, and many of them are open to anyone.</p><a class="b hot" href="https://taj-ai-credits.pages.dev" target="_blank" rel="noopener">See the other free AI offers</a></div>':'')}
+function show(){$('gate').hidden=true;$('open').hidden=false;list('all')}
+$('who').addEventListener('click',function(v){var w=v.target.getAttribute('data-w');if(!w)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===v.target)});list(w)});
+var f=0;function arm(){if(!f)return;$('s2').classList.remove('off');$('link').disabled=false;$('un').disabled=false;$('un').className='b hot'}
+$('fol').addEventListener('click',function(){f=1;this.className='b';setTimeout(arm,3000)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});
+$('s2').addEventListener('submit',function(v){v.preventDefault();if(!f)return;
+ var t=$('link').value.trim(),m=t.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w+)\/status\/\d{5,}/i);
+ if(!m){$('msg').textContent=t?'That is not a link to an X post. Open a post, tap Share, then Copy link.':'Paste a post link first.';return}
+ if(m[1].toLowerCase()!=='tajudeen'){$('msg').textContent='That link is not from @Tajudeen. Copy one from my profile.';return}
+ S.s();show();$('open').scrollIntoView({behavior:'smooth'})});
+if(S.g()==='1')show();
+})();
+</script>
+<script src="assets/gold.js" defer></script>
+</body>
+</html>
